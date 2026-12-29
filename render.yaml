@@ -1,0 +1,38 @@
+# Render Blueprint — deploy Budget Buddy as ONE free web service.
+#
+#   Render dashboard → New → Blueprint → pick this repo.
+#
+# The Dockerfile builds the React frontend and serves it from the FastAPI app,
+# so a single URL gives you the whole product.
+services:
+  - type: web
+    name: budget-buddy
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    plan: free
+    region: singapore
+    healthCheckPath: /api/health
+    autoDeploy: true
+    envVars:
+      - key: APP_TIMEZONE
+        value: Asia/Kolkata
+      # Optional: add the value in the Render dashboard, never in the repo.
+      - key: SARVAM_API_KEY
+        sync: false
+    #
+    # Free plan notes
+    # ---------------
+    # * The service sleeps after 15 minutes without traffic; the next visit
+    #   wakes it in about a minute.
+    # * The filesystem is ephemeral, so the SQLite file resets on every
+    #   restart/redeploy. Visitors can click "Explore demo" to load sample data.
+    #
+    # To keep the data, use a paid instance (plan: starter) plus a disk:
+    #   plan: starter
+    #   disk:
+    #     name: data
+    #     mountPath: /data
+    #     sizeGB: 1
+    # and add:
+    #   - key: DATABASE_PATH
+    #     value: /data/budget_buddy.db

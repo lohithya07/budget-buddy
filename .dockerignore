@@ -1,0 +1,14 @@
+# Keep the Docker build context small and never send secrets into the image.
+.git
+.gitignore
+**/__pycache__
+**/.pytest_cache
+backend/.venv
+backend/data
+backend/.env
+frontend/node_modules
+frontend/dist
+docs
+*.zip
+*.db
+*.log
